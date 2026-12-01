@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { useEffect, useState } from "react";
 import { Navbar } from "@/components/Navbar";
 import { Footer } from "@/components/Footer";
@@ -49,7 +50,7 @@ function CartPage() {
               {items.map((i) => (
                 <div key={i.product_id} className="p-5 flex gap-4 items-center">
                   <div className="w-24 h-24 rounded-xl bg-brand-sand/30 flex items-center justify-center overflow-hidden">
-                    {i.image && <img src={i.image} alt="" className="w-full h-full object-contain p-2" />}
+                    {i.image && <img src={cdnImage(i.image, 200)} onError={cdnFallback(i.image)} alt="" className="w-full h-full object-contain p-2" />}
                   </div>
                   <div className="flex-1">
                     <Link to="/urun/$slug" params={{ slug: i.slug }} className="font-medium text-brand-ink hover:text-brand-cta">

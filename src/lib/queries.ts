@@ -4,6 +4,9 @@ import { mapDbProduct, type Product, type DbProduct } from "@/lib/products";
 
 const PRODUCT_COLS =
   "id,slug,stok_kodu,urun_adi,aciklama,satis_fiyati,liste_fiyati,stok_adedi,resimler,ozellikler,etiketler,kategori_id,marka_id,variant_group_id,seo_title,seo_description,seo_keywords";
+/** Lean columns for lists/cards: skips long description and SEO text to save bandwidth. */
+const LIST_COLS =
+  "id,slug,stok_kodu,urun_adi,satis_fiyati,liste_fiyati,stok_adedi,resimler,ozellikler,etiketler,kategori_id,marka_id,variant_group_id";
 
 export type ProductFilter = {
   tag?: string;
@@ -18,7 +21,7 @@ export type ProductFilter = {
 
 export async function fetchProducts(filter: ProductFilter = {}, options: { shuffle?: boolean } = {}): Promise<Product[]> {
   let orderMap: Record<string, number> | null = null;
-  let q = supabase.from("products").select(PRODUCT_COLS).order("created_at", { ascending: false });
+  let q = supabase.from("products").select(LIST_COLS).order("created_at", { ascending: false });
   if (filter.tag && filter.tag !== "tumu") {
     // Match by tag OR by a category whose slug/name matches the tag (Excel categories)
     const { data: cats } = await supabase
@@ -178,7 +181,7 @@ export function useShowcase() {
     queryFn: async () => {
       const { data, error } = await supabase
         .from("showcase_items")
-        .select(`id,sira,product:products(${PRODUCT_COLS})`)
+        .select(`id,sira,product:products(${LIST_COLS})`)
         .order("sira");
       if (error) throw error;
       return (data ?? [])

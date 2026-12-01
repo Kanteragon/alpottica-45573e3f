@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from "react";
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { Link, useNavigate } from "@tanstack/react-router";
 import { Search, X } from "lucide-react";
 import { useProducts } from "@/lib/queries";
@@ -100,7 +101,7 @@ export function SearchBox(_props: { solid?: boolean }) {
                         className="flex items-center gap-4 p-3 rounded-xl hover:bg-brand-sand/40 transition"
                       >
                         <div className="w-16 h-16 bg-brand-sand/40 rounded-lg overflow-hidden shrink-0">
-                          {p.image && <img src={p.image} alt="" className="w-full h-full object-contain p-1" />}
+                          {p.image && <img src={cdnImage(p.image, 120)} onError={cdnFallback(p.image)} alt="" className="w-full h-full object-contain p-1" />}
                         </div>
                         <div className="min-w-0 flex-1">
                           <p className="text-sm font-medium text-brand-ink truncate">{p.name}</p>

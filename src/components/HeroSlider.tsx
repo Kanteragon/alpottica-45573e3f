@@ -1,4 +1,5 @@
 import { useEffect, useState } from "react";
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useSliders } from "@/lib/queries";
 
@@ -52,7 +53,8 @@ export function HeroSlider() {
           className={`absolute inset-0 block transition-opacity duration-[1200ms] ease-out ${i === idx ? "opacity-100 z-10" : "opacity-0 pointer-events-none"}`}
         >
           <img
-            src={s.gorsel}
+            src={cdnImage(s.gorsel, 1920, 80)}
+            onError={cdnFallback(s.gorsel)}
             alt=""
             className="absolute inset-0 w-full h-full object-cover"
             loading={i === 0 ? "eager" : "lazy"}

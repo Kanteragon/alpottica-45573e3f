@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { Heart, ShoppingCart, ChevronLeft, ChevronRight } from "lucide-react";
 import { useState } from "react";
 import type { Product } from "@/lib/products";
@@ -44,7 +45,8 @@ export function ProductCard({ product }: { product: Product }) {
       <div className="relative aspect-[4/5] sm:aspect-square overflow-hidden bg-brand-sand/40">
         {gallery[idx] ? (
           <img
-            src={gallery[idx]}
+            src={cdnImage(gallery[idx], 600)}
+            onError={cdnFallback(gallery[idx])}
             alt={product.name}
             loading="lazy"
             className={`absolute inset-0 w-full h-full ${productImageClass(settings?.product_image_fit)} transition-all duration-300 pointer-events-none`}

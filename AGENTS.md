@@ -17,3 +17,5 @@
 - Showcase saves send explicit stable UUIDs for all cards so external databases need no ID default; preserve existing photo/product associations.
 - Navbar waits for settings and menu before showing fallback content, and uses a fixed logo frame with eager image loading to avoid first-load layout shifts.
 - Persist showcase focal coordinates on each card and product-card fit in site_settings; share browser-safe normalization between admin previews and storefront rendering to keep framing consistent.
+
+- Storefront images go through cdnImage (wsrv.nl WebP cache) with onError fallback to the original, and list queries use lean LIST_COLS, to keep storage/database bandwidth (egress) low.

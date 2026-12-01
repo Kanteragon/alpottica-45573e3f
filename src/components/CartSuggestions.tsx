@@ -1,4 +1,5 @@
 import { Link } from "@tanstack/react-router";
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { Sparkles, Plus } from "lucide-react";
 import { toast } from "sonner";
 import { useCart } from "@/lib/cart";
@@ -33,7 +34,7 @@ export function CartSuggestions() {
                 <Link to="/urun/$slug" params={{ slug: p.slug }} className="block">
                   <div className="relative aspect-square bg-brand-sand/30">
                     {p.image ? (
-                      <img src={p.image} alt={p.name} loading="lazy" className="absolute inset-0 w-full h-full object-contain p-2" />
+                      <img src={cdnImage(p.image, 300)} onError={cdnFallback(p.image)} alt={p.name} loading="lazy" className="absolute inset-0 w-full h-full object-contain p-2" />
                     ) : null}
                     <span className="absolute top-1.5 left-1.5 max-w-[calc(100%-0.75rem)] bg-brand-cta text-primary-foreground text-[10px] font-semibold px-2 py-0.5 rounded-full">
                       {g.discountLabel}

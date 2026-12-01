@@ -27,7 +27,7 @@ export type DbProduct = {
   slug: string;
   stok_kodu: string;
   urun_adi: string;
-  aciklama: string | null;
+  aciklama?: string | null;
   satis_fiyati: number | string;
   liste_fiyati: number | string;
   stok_adedi: number;
@@ -59,7 +59,7 @@ export function mapDbProduct(r: DbProduct): Product {
     size: oz.ekartman || "",
     slug: r.slug,
     tags: r.etiketler ?? [],
-    aciklama: r.aciklama,
+    aciklama: r.aciklama ?? null,
     kategori_id: r.kategori_id ?? null,
     marka_id: r.marka_id ?? null,
     variant_group_id: r.variant_group_id ?? null,

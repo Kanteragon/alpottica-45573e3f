@@ -1,4 +1,5 @@
 import { createFileRoute, Link } from "@tanstack/react-router";
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { useEffect, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { Navbar } from "@/components/Navbar";
@@ -118,7 +119,7 @@ function ProductDetail() {
       if (!variantGroupId) return [];
       const { data } = await supabase
         .from("products")
-        .select("id,slug,stok_kodu,urun_adi,aciklama,satis_fiyati,liste_fiyati,stok_adedi,resimler,ozellikler,etiketler,kategori_id,marka_id,variant_group_id")
+        .select("id,slug,stok_kodu,urun_adi,satis_fiyati,liste_fiyati,stok_adedi,resimler,ozellikler,etiketler,kategori_id,marka_id,variant_group_id")
         .eq("variant_group_id", variantGroupId)
         .eq("aktif", true);
       return (data ?? []).map((r) => mapDbProduct(r as unknown as DbProduct));
@@ -147,7 +148,7 @@ function ProductDetail() {
           .limit(500);
         ids = Array.from(new Set((sibs ?? []).map((r) => r.product_id as string)));
       }
-      const cols = "id,slug,stok_kodu,urun_adi,aciklama,satis_fiyati,liste_fiyati,stok_adedi,resimler,ozellikler,etiketler,kategori_id,marka_id,variant_group_id";
+      const cols = "id,slug,stok_kodu,urun_adi,satis_fiyati,liste_fiyati,stok_adedi,resimler,ozellikler,etiketler,kategori_id,marka_id,variant_group_id";
       let q = supabase.from("products").select(cols).eq("aktif", true).gt("stok_adedi", 0).neq("id", product.id).limit(60);
       if (catIds.length && ids.length) {
         q = q.or(`kategori_id.in.(${catIds.join(",")}),id.in.(${ids.join(",")})`);
@@ -223,7 +224,8 @@ function ProductDetail() {
           >
             {currentImage && (
               <img
-                src={currentImage}
+                src={cdnImage(currentImage, 1200, 80)}
+                onError={cdnFallback(currentImage)}
                 alt={product.name}
                 draggable={false}
                 onClick={() => setLightbox(true)}
@@ -250,7 +252,7 @@ function ProductDetail() {
             <div className="grid grid-cols-5 gap-3">
               {gallery.map((img, i) => (
                 <button key={img} onClick={() => setIdx(i)} className={`aspect-square rounded-xl overflow-hidden bg-brand-sand/30 border-2 transition ${i === idx ? "border-brand-ink" : "border-transparent"}`}>
-                  <img src={img} alt="" className="w-full h-full object-contain p-1" />
+                  <img src={cdnImage(img, 160)} onError={cdnFallback(img)} alt="" className="w-full h-full object-contain p-1" />
                 </button>
               ))}
             </div>
@@ -288,7 +290,7 @@ function ProductDetail() {
                       className={`flex items-center gap-2 border rounded-full pl-1 pr-4 py-1 text-sm transition ${active ? "border-brand-ink bg-brand-ink text-white" : "border-border hover:border-brand-ink"}`}
                     >
                       <span className={`w-8 h-8 rounded-full overflow-hidden bg-brand-sand/40 shrink-0 ${active ? "ring-2 ring-white" : ""}`}>
-                        {v.image && <img src={v.image} alt="" className="w-full h-full object-contain" />}
+                        {v.image && <img src={cdnImage(v.image, 120)} onError={cdnFallback(v.image)} alt="" className="w-full h-full object-contain" />}
                       </span>
                       <span className="text-xs">{label}</span>
                     </Link>
