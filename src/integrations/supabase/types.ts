@@ -30,6 +30,7 @@ export type Database = {
           updated_at: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           ad_soyad: string
           adres: string
@@ -69,6 +70,7 @@ export type Database = {
           id: string
           metin: string
         }
+        ComputedFields: never
         Insert: {
           aktif?: boolean
           created_at?: string
@@ -90,6 +92,7 @@ export type Database = {
           name: string
           slug: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -137,6 +140,7 @@ export type Database = {
           urun_b: string | null
           uye_zorunlu: boolean
         }
+        ComputedFields: never
         Insert: {
           ad: string
           aktif?: boolean
@@ -223,6 +227,7 @@ export type Database = {
           slug: string
           sort: number
         }
+        ComputedFields: never
         Insert: {
           aciklama?: string | null
           created_at?: string
@@ -256,6 +261,7 @@ export type Database = {
           order_id: string | null
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           campaign_id: string
           created_at?: string
@@ -300,6 +306,7 @@ export type Database = {
           sira: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ad: string
           aktif?: boolean
@@ -329,6 +336,7 @@ export type Database = {
           product_id: string
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -358,6 +366,7 @@ export type Database = {
           label: string
           sort_order: number
         }
+        ComputedFields: never
         Insert: {
           is_active?: boolean
           key: string
@@ -380,6 +389,7 @@ export type Database = {
           sira: number
           url: string
         }
+        ComputedFields: never
         Insert: {
           aktif?: boolean
           id?: string
@@ -403,6 +413,7 @@ export type Database = {
           id: string
           kaynak: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           email: string
@@ -426,6 +437,7 @@ export type Database = {
           product_id: string | null
           urun_adi_snapshot: string
         }
+        ComputedFields: never
         Insert: {
           adet: number
           birim_fiyat: number
@@ -481,6 +493,7 @@ export type Database = {
           updated_at: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           ad_soyad: string
           adres: string
@@ -537,6 +550,7 @@ export type Database = {
           title: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aktif?: boolean
           content?: string | null
@@ -573,6 +587,7 @@ export type Database = {
           slug: string
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           ad: string
           created_at?: string
@@ -604,6 +619,7 @@ export type Database = {
           product_id: string
           sira: number
         }
+        ComputedFields: never
         Insert: {
           category_id: string
           created_at?: string
@@ -646,7 +662,7 @@ export type Database = {
           liste_fiyati: number
           marka_id: string | null
           model_kodu: string | null
-          ozellikler: Json
+          ozellikler: NonNullable<Json>
           resimler: string[]
           satis_fiyati: number
           seo_description: string | null
@@ -659,6 +675,7 @@ export type Database = {
           urun_adi: string
           variant_group_id: string | null
         }
+        ComputedFields: never
         Insert: {
           aciklama?: string | null
           aktif?: boolean
@@ -671,7 +688,7 @@ export type Database = {
           liste_fiyati?: number
           marka_id?: string | null
           model_kodu?: string | null
-          ozellikler?: Json
+          ozellikler?: NonNullable<Json>
           resimler?: string[]
           satis_fiyati?: number
           seo_description?: string | null
@@ -696,7 +713,7 @@ export type Database = {
           liste_fiyati?: number
           marka_id?: string | null
           model_kodu?: string | null
-          ozellikler?: Json
+          ozellikler?: NonNullable<Json>
           resimler?: string[]
           satis_fiyati?: number
           seo_description?: string | null
@@ -736,6 +753,7 @@ export type Database = {
           phone: string | null
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           created_at?: string
@@ -765,6 +783,7 @@ export type Database = {
           ucret: number
           updated_at: string
         }
+        ComputedFields: never
         Insert: {
           aktif?: boolean
           created_at?: string
@@ -796,6 +815,7 @@ export type Database = {
           tag: string
           title: string
         }
+        ComputedFields: never
         Insert: {
           href?: string
           id?: string
@@ -836,6 +856,7 @@ export type Database = {
           product_id: string
           sira: number
         }
+        ComputedFields: never
         Insert: {
           id?: string
           product_id: string
@@ -866,6 +887,7 @@ export type Database = {
           tip: string
           user_id: string | null
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
@@ -908,6 +930,7 @@ export type Database = {
           updated_at: string
           whatsapp: string | null
         }
+        ComputedFields: never
         Insert: {
           address?: string | null
           brand_name?: string
@@ -967,6 +990,7 @@ export type Database = {
           show_tablet: boolean
           sira: number
         }
+        ComputedFields: never
         Insert: {
           aktif?: boolean
           alt_baslik?: string | null
@@ -1008,6 +1032,7 @@ export type Database = {
           sonraki: number
           tip: string
         }
+        ComputedFields: never
         Insert: {
           aciklama?: string | null
           created_at?: string
@@ -1045,6 +1070,7 @@ export type Database = {
           role: Database["public"]["Enums"]["app_role"]
           user_id: string
         }
+        ComputedFields: never
         Insert: {
           created_at?: string
           id?: string
