@@ -1,3 +1,4 @@
+import { cdnImage } from "@/lib/image-cdn";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -196,7 +197,7 @@ function AdminProducts() {
                 <tr key={p.id} className="border-b last:border-0 hover:bg-brand-sand/10">
                   <td className="p-3"><input type="checkbox" checked={selected.has(p.id)} onChange={() => toggleSel(p.id)} /></td>
                   <td className="p-3"><div className="w-12 h-12 rounded bg-brand-sand/30 flex items-center justify-center overflow-hidden">
-                    {p.resimler?.[0] && <img src={p.resimler[0]} alt="" className="w-full h-full object-contain" />}
+                    {p.resimler?.[0] && <img src={cdnImage(p.resimler[0], 120)} loading="lazy" alt="" className="w-full h-full object-contain" />}
                   </div></td>
                   <td className="font-mono text-xs">{p.stok_kodu}</td>
                   <td>{p.urun_adi}</td>
@@ -909,7 +910,7 @@ function VariantsTab({ productId, groupId, onGroupIdChange }: { productId: strin
             {siblings.map((s) => (
               <div key={s.id} className={`border rounded-xl p-3 flex gap-3 items-center ${s.id === productId ? "border-brand-ink bg-brand-sand/30" : ""}`}>
                 <div className="w-14 h-14 bg-brand-sand/40 rounded shrink-0 overflow-hidden">
-                  {s.resimler?.[0] && <img src={s.resimler[0]} className="w-full h-full object-contain" alt="" />}
+                  {s.resimler?.[0] && <img src={cdnImage(s.resimler[0], 120)} loading="lazy" className="w-full h-full object-contain" alt="" />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm font-medium truncate">{s.urun_adi}</p>
@@ -933,7 +934,7 @@ function VariantsTab({ productId, groupId, onGroupIdChange }: { productId: strin
             {results.map((r) => (
               <button key={r.id} disabled={busy} onClick={() => linkTo(r.id, r.variant_group_id)} className="border rounded-xl p-3 flex gap-3 items-center text-left hover:border-brand-ink transition disabled:opacity-50">
                 <div className="w-12 h-12 bg-brand-sand/40 rounded shrink-0 overflow-hidden">
-                  {r.resimler?.[0] && <img src={r.resimler[0]} className="w-full h-full object-contain" alt="" />}
+                  {r.resimler?.[0] && <img src={cdnImage(r.resimler[0], 120)} loading="lazy" className="w-full h-full object-contain" alt="" />}
                 </div>
                 <div className="flex-1 min-w-0">
                   <p className="text-sm truncate">{r.urun_adi}</p>

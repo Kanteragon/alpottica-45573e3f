@@ -1,3 +1,4 @@
+import { cdnImage } from "@/lib/image-cdn";
 import { createFileRoute } from "@tanstack/react-router";
 import { useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -80,7 +81,7 @@ function Showcase() {
           return (
             <div key={i.id} className="p-4 flex items-center gap-4">
               <div className="w-16 h-16 bg-brand-sand/30 rounded overflow-hidden shrink-0">
-                {p.resimler?.[0] && <img src={p.resimler[0]} alt="" className="w-full h-full object-contain" />}
+                {p.resimler?.[0] && <img src={cdnImage(p.resimler[0], 120)} loading="lazy" alt="" className="w-full h-full object-contain" />}
               </div>
               <div className="flex-1 min-w-0">
                 <p className="font-medium truncate">{p.urun_adi}</p>
@@ -162,7 +163,7 @@ function ProductPicker({ excludeIds, onClose, onConfirm }: { excludeIds: string[
                   className={`text-left border rounded-xl overflow-hidden transition ${active ? "border-brand-ink ring-2 ring-brand-ink" : "border-border hover:border-brand-ink/40"}`}
                 >
                   <div className="aspect-square bg-brand-sand/30 relative">
-                    {p.resimler?.[0] && <img src={p.resimler[0]} alt="" className="w-full h-full object-contain" />}
+                    {p.resimler?.[0] && <img src={cdnImage(p.resimler[0], 120)} loading="lazy" alt="" className="w-full h-full object-contain" />}
                     {active && <div className="absolute inset-0 bg-brand-ink/10" />}
                   </div>
                   <div className="p-2">

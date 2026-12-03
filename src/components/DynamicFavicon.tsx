@@ -1,3 +1,4 @@
+import { cdnImage } from "@/lib/image-cdn";
 import { useEffect } from "react";
 import { useSiteSettings } from "@/lib/settings";
 
@@ -14,7 +15,7 @@ export function DynamicFavicon() {
         link.rel = rel;
         document.head.appendChild(link);
       }
-      link.href = url;
+      link.href = cdnImage(url, 180, 90);
     };
     setLink("icon");
     setLink("apple-touch-icon");

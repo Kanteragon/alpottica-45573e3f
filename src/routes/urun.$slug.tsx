@@ -149,7 +149,7 @@ function ProductDetail() {
         ids = Array.from(new Set((sibs ?? []).map((r) => r.product_id as string)));
       }
       const cols = "id,slug,stok_kodu,urun_adi,satis_fiyati,liste_fiyati,stok_adedi,resimler,ozellikler,etiketler,kategori_id,marka_id,variant_group_id";
-      let q = supabase.from("products").select(cols).eq("aktif", true).gt("stok_adedi", 0).neq("id", product.id).limit(60);
+      let q = supabase.from("products").select(cols).eq("aktif", true).gt("stok_adedi", 0).neq("id", product.id).limit(12);
       if (catIds.length && ids.length) {
         q = q.or(`kategori_id.in.(${catIds.join(",")}),id.in.(${ids.join(",")})`);
       } else if (product.kategori_id) {

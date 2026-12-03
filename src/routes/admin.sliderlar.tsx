@@ -1,3 +1,4 @@
+import { cdnImage } from "@/lib/image-cdn";
 import { createFileRoute } from "@tanstack/react-router";
 import { useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -173,7 +174,7 @@ function Sliders() {
       <div className="bg-white rounded-2xl border divide-y">
         {rows.map((r) => (
           <div key={r.id} className="p-4 flex items-center gap-4 flex-wrap">
-            <img src={r.gorsel} alt="" className="w-28 h-20 object-cover rounded" />
+            <img src={cdnImage(r.gorsel, 240)} loading="lazy" alt="" className="w-28 h-20 object-cover rounded" />
             <div className="flex-1 min-w-[200px]">
               <p className="font-semibold">{r.baslik}</p>
               <p className="text-sm text-muted-foreground">{r.alt_baslik}</p>

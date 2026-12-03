@@ -1,3 +1,4 @@
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { createFileRoute, useNavigate, Link } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -343,7 +344,7 @@ function FavoritesTab() {
               <div key={f.id} className="border rounded-2xl p-3">
                 <Link to="/urun/$slug" params={{ slug: p.slug }} className="block">
                   <div className="aspect-square bg-brand-sand/20 rounded-xl overflow-hidden mb-2">
-                    {img && <img src={img} alt={p.urun_adi} className="w-full h-full object-contain p-3" />}
+                    {img && <img src={cdnImage(img, 300)} onError={cdnFallback(img)} loading="lazy" alt={p.urun_adi} className="w-full h-full object-contain p-3" />}
                   </div>
                   <p className="text-sm font-medium text-brand-ink line-clamp-2">{p.urun_adi}</p>
                   <p className="text-sm text-brand-cta font-semibold">{formatTL(Number(p.satis_fiyati))}</p>

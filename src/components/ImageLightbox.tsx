@@ -1,3 +1,4 @@
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { X, ZoomIn, ZoomOut, ChevronLeft, ChevronRight } from "lucide-react";
 
@@ -182,7 +183,8 @@ export function ImageLightbox({
       >
         {src && (
           <img
-            src={src}
+            src={cdnImage(src, 1600, 85)}
+            onError={cdnFallback(src)}
             alt={alt}
             draggable={false}
             className="absolute inset-0 w-full h-full object-contain p-4"

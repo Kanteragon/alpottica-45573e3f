@@ -1,3 +1,4 @@
+import { cdnImage } from "@/lib/image-cdn";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
@@ -290,7 +291,7 @@ function CategoryProducts({ cat, onClose }: { cat: Cat; onClose: () => void }) {
                     className={`flex items-center gap-3 border rounded-xl p-2.5 text-left transition disabled:opacity-40 ${checked ? "border-brand-ink bg-brand-sand/30" : "hover:border-brand-ink"}`}
                   >
                     <span className="w-10 h-10 rounded-lg bg-brand-sand/40 overflow-hidden shrink-0">
-                      {r.resimler?.[0] && <img src={r.resimler[0]} alt="" className="w-full h-full object-contain" />}
+                      {r.resimler?.[0] && <img src={cdnImage(r.resimler[0], 120)} loading="lazy" alt="" className="w-full h-full object-contain" />}
                     </span>
                     <span className="min-w-0 flex-1">
                       <span className="block text-sm truncate">{r.urun_adi}</span>
@@ -322,7 +323,7 @@ function CategoryProducts({ cat, onClose }: { cat: Cat; onClose: () => void }) {
                     <GripVertical className="w-4 h-4 text-muted-foreground cursor-grab shrink-0" />
                     <span className="text-xs text-muted-foreground w-5 text-center">{i + 1}</span>
                     <span className="w-10 h-10 rounded-lg bg-brand-sand/40 overflow-hidden shrink-0">
-                      {r.resimler?.[0] && <img src={r.resimler[0]} alt="" className="w-full h-full object-contain" />}
+                      {r.resimler?.[0] && <img src={cdnImage(r.resimler[0], 120)} loading="lazy" alt="" className="w-full h-full object-contain" />}
                     </span>
                     <span className="min-w-0 flex-1 text-sm truncate">{r.urun_adi}</span>
                     <button onClick={() => move(i, -1)} disabled={i === 0} className="p-2 rounded hover:bg-brand-sand disabled:opacity-30"><ArrowUp className="w-4 h-4" /></button>

@@ -1,3 +1,4 @@
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { useEffect, useState } from "react";
 import { Link, useRouterState } from "@tanstack/react-router";
 import { User, Heart, ShoppingCart, Menu, X } from "lucide-react";
@@ -67,7 +68,8 @@ export function Navbar() {
             <Link to="/" className="flex items-center justify-start shrink-0 h-10 sm:h-12 lg:h-14 max-w-[28vw] sm:max-w-[32vw] lg:max-w-[160px] xl:max-w-[220px] 2xl:max-w-[260px]" style={{ width: `${logoMax}px` }} aria-label={brand}>
               {logoSrc ? (
                 <img
-                  src={logoSrc}
+                  src={cdnImage(logoSrc, 520, 90)}
+                  onError={cdnFallback(logoSrc)}
                   alt={brand}
                   loading="eager"
                   fetchPriority="high"
