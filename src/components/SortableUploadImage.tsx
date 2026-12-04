@@ -1,3 +1,4 @@
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { useSortable } from "@dnd-kit/sortable";
 import { CSS } from "@dnd-kit/utilities";
 import { ChevronLeft, ChevronRight, GripVertical, X } from "lucide-react";
@@ -32,7 +33,7 @@ export function SortableUploadImage({ id, url, index, count, multiple, disabled,
         aria-label={multiple ? `${index + 1}. görseli sırala` : undefined}
         className={`h-full w-full overflow-hidden rounded-lg ${multiple ? "touch-none cursor-grab active:cursor-grabbing" : ""}`}
       >
-        <img src={url} alt={`${index + 1}. ürün görseli`} draggable={false} className="pointer-events-none h-full w-full select-none object-cover" />
+        <img src={cdnImage(url, 300)} onError={cdnFallback(url)} alt={`${index + 1}. ürün görseli`} draggable={false} className="pointer-events-none h-full w-full select-none object-cover" />
       </div>
       <span className="pointer-events-none absolute left-1 top-1 rounded bg-primary/80 px-1.5 py-0.5 text-[10px] font-semibold text-primary-foreground">{index + 1}</span>
       <Button

@@ -1,3 +1,4 @@
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { createFileRoute } from "@tanstack/react-router";
 import { useEffect, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
@@ -135,7 +136,7 @@ function SettingsPage() {
               <SelectItem value="cover">Kartı doldur — kenarlar kırpılabilir</SelectItem>
             </SelectContent>
           </Select>
-          {previewProducts?.[0]?.image && <div className="relative aspect-[4/5] sm:aspect-square w-full max-w-56 overflow-hidden rounded-md bg-muted"><img src={previewProducts[0].image} alt={previewProducts[0].name} className={`absolute inset-0 w-full h-full ${productImageClass(productImageFit)}`} /></div>}
+          {previewProducts?.[0]?.image && <div className="relative aspect-[4/5] sm:aspect-square w-full max-w-56 overflow-hidden rounded-md bg-muted"><img src={cdnImage(previewProducts[0].image, 300)} onError={cdnFallback(previewProducts[0].image)} alt={previewProducts[0].name} className={`absolute inset-0 w-full h-full ${productImageClass(productImageFit)}`} /></div>}
         </div>
 
         <div>
@@ -221,7 +222,7 @@ function SettingsPage() {
           <p className="text-xs text-muted-foreground mt-2">Kare (32×32 veya 64×64) PNG/ICO önerilir. Boş bırakılırsa logo kullanılır.</p>
           {faviconUrl && (
             <div className="mt-3 flex items-center gap-3">
-              <img src={faviconUrl} alt="Favicon" className="w-8 h-8 object-contain border rounded bg-white" />
+              <img src={cdnImage(faviconUrl, 120)} onError={cdnFallback(faviconUrl)} alt="Favicon" className="w-8 h-8 object-contain border rounded bg-white" />
               <span className="text-xs text-muted-foreground">Önizleme</span>
             </div>
           )}
@@ -237,7 +238,7 @@ function SettingsPage() {
           <div className="mt-4 border rounded-xl p-4 bg-brand-sand/20">
             <p className="text-xs text-muted-foreground mb-2">Önizleme:</p>
             {logoUrl ? (
-              <img src={logoUrl} alt="Logo" style={{ maxWidth: `${maxWidth}px` }} className="h-16 object-contain" />
+              <img src={cdnImage(logoUrl, 520)} onError={cdnFallback(logoUrl)} alt="Logo" style={{ maxWidth: `${maxWidth}px` }} className="h-16 object-contain" />
             ) : (
               <p className="text-xs text-muted-foreground italic">Logo yüklenmedi.</p>
             )}

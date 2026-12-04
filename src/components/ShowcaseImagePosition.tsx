@@ -1,3 +1,4 @@
+import { cdnImage, cdnFallback } from "@/lib/image-cdn";
 import { useSeriesImage, type ShowcaseCategory } from "@/lib/homepage";
 import { focalPosition, imagePosition } from "@/lib/image-framing";
 import { Slider } from "@/components/ui/slider";
@@ -12,7 +13,7 @@ export function ShowcaseImagePosition({ card, onChange }: { card: ShowcaseCatego
   return (
     <div className="grid gap-4 sm:grid-cols-2 items-center">
       <div className="aspect-[4/3] overflow-hidden bg-muted rounded-md">
-        <img src={data.image} alt={card.title || "Vitrin önizlemesi"} className="h-full w-full object-cover" style={{ objectPosition: imagePosition(x, y) }} />
+        <img src={cdnImage(data.image, 900)} onError={cdnFallback(data.image)} alt={card.title || "Vitrin önizlemesi"} className="h-full w-full object-cover" style={{ objectPosition: imagePosition(x, y) }} />
       </div>
       <div className="space-y-5 min-w-0">
         <div className="flex items-center justify-between gap-2">
