@@ -7,7 +7,12 @@ export function cdnImage(url: string | null | undefined, width = 800, quality = 
   if (!url) return "";
   if (!/^https:\/\/[^/]+\.supabase\.co\/storage\/v1\/object\/(public|sign)\//.test(url)) return url;
   if (/\.gif(\?|$)/i.test(url)) return url;
-  const params = new URLSearchParams({ url, w: String(width), output: "webp", q: String(quality), we: "" });
+  // Only two shared variants: every distinct size is a separate CDN cache entry
+  // that pulls the full original from storage, so fewer variants = less egress.
+  const w = width <= 600 ? 600 : 1600;
+  const q = w === 600 ? 75 : 82;
+  void quality;
+  const params = new URLSearchParams({ url, w: String(w), output: "webp", q: String(q), we: "", maxage: "1y" });
   return `https://wsrv.nl/?${params.toString()}`;
 }
 
